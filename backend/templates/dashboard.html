@@ -1,0 +1,302 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+{% block page_title %}Security Dashboard{% endblock %}
+{% block page_subtitle %}Real-time threat intelligence overview{% endblock %}
+
+{% block content %}
+<div id="ds-dashboard">
+
+  <!-- ═══════════ WELCOME SECTION ═══════════ -->
+  <div class="welcome-banner">
+    <div class="welcome-content">
+      <div class="welcome-title">Welcome back, <span class="welcome-user-name">{{ current_user.full_name }}</span></div>
+      <p class="welcome-subtitle">Here is your security intelligence overview and active threat status.</p>
+
+      <div class="account-info-chips">
+        <div class="info-chip">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span>{{ current_user.full_name }}</span>
+        </div>
+        <div class="info-chip">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <span>{{ current_user.email }}</span>
+        </div>
+        <div class="info-chip">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span>Member Since {{ current_user.created_at.strftime('%B %d, %Y') }}</span>
+        </div>
+      </div>
+    </div>
+    <div class="welcome-shield-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M12 2L4 5V11C4 16.5 7.5 21.5 12 23C16.5 21.5 20 16.5 20 11V5L12 2Z"/>
+        <path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- ═══════════ STAT CARDS ═══════════ -->
+  <div class="stats-grid">
+
+    <div class="stat-card" style="--stat-color:#00D4FF; --stat-icon-bg:rgba(0,212,255,0.1)">
+      <div class="stat-card-top">
+        <div class="stat-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#00D4FF" stroke-width="1.8">
+            <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+          </svg>
+        </div>
+        <span class="stat-trend up">Live DB</span>
+      </div>
+      <div class="stat-value" id="stat-total-scans">{{ stats.total_scans }}</div>
+      <div class="stat-label">Total Scans</div>
+    </div>
+
+    <div class="stat-card" style="--stat-color:#FF4757; --stat-icon-bg:rgba(255,71,87,0.1)">
+      <div class="stat-card-top">
+        <div class="stat-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#FF4757" stroke-width="1.8">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+        </div>
+        <span class="stat-trend neutral">Tracked</span>
+      </div>
+      <div class="stat-value" id="stat-deepfakes">{{ stats.deepfakes_detected }}</div>
+      <div class="stat-label">Deepfakes Detected</div>
+    </div>
+
+    <div class="stat-card" style="--stat-color:#7C3AED; --stat-icon-bg:rgba(124,58,237,0.1)">
+      <div class="stat-card-top">
+        <div class="stat-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#7C3AED" stroke-width="1.8">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+        </div>
+        <span class="stat-trend neutral">Tracked</span>
+      </div>
+      <div class="stat-value" id="stat-privacy-risks">{{ stats.privacy_risks }}</div>
+      <div class="stat-label">Privacy Risks Found</div>
+    </div>
+
+    <div class="stat-card" style="--stat-color:#00FF9D; --stat-icon-bg:rgba(0,255,157,0.1)">
+      <div class="stat-card-top">
+        <div class="stat-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#00FF9D" stroke-width="1.8">
+            <rect x="3" y="11" width="18" height="11" rx="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+        </div>
+        <span class="stat-trend neutral">Tracked</span>
+      </div>
+      <div class="stat-value" id="stat-weak-passwords">{{ stats.weak_passwords }}</div>
+      <div class="stat-label">Weak Passwords</div>
+    </div>
+
+    <div class="stat-card" style="--stat-color:#FFD32A; --stat-icon-bg:rgba(255,211,42,0.1)">
+      <div class="stat-card-top">
+        <div class="stat-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#FFD32A" stroke-width="1.8">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+          </svg>
+        </div>
+        <span class="stat-trend neutral">Tracked</span>
+      </div>
+      <div class="stat-value" id="stat-unsafe-urls">{{ stats.dangerous_urls }}</div>
+      <div class="stat-label">Dangerous URLs</div>
+    </div>
+
+  </div>
+
+  <!-- ═══════════ QUICK ACTIONS ═══════════ -->
+  <div class="section-header">
+    <div class="section-title">Quick Actions</div>
+  </div>
+
+  <div class="quick-actions-grid">
+
+    <a href="/image" class="action-card"
+       style="--action-color:#00D4FF;--action-icon-bg:rgba(0,212,255,0.1);--action-glow:rgba(0,212,255,0.25)">
+      <div class="action-card-icon">🖼️</div>
+      <div class="action-card-tag">AI-Powered · ResNet18</div>
+      <div class="action-card-title">Deepfake Detection</div>
+      <div class="action-card-desc">Upload images and let our fine-tuned AI model detect synthetic media and AI-generated fraud.</div>
+      <div class="action-card-footer">
+        Analyze Image <span class="action-card-arrow">→</span>
+      </div>
+    </a>
+
+    <a href="/text" class="action-card"
+       style="--action-color:#7C3AED;--action-icon-bg:rgba(124,58,237,0.1);--action-glow:rgba(124,58,237,0.25)">
+      <div class="action-card-icon">📄</div>
+      <div class="action-card-tag">Rule-Based · Regex</div>
+      <div class="action-card-title">Text Privacy Scanner</div>
+      <div class="action-card-desc">Detect leaked emails, phone numbers, API keys and credentials inside any pasted text.</div>
+      <div class="action-card-footer">
+        Scan Text <span class="action-card-arrow">→</span>
+      </div>
+    </a>
+
+    <a href="/password" class="action-card"
+       style="--action-color:#00FF9D;--action-icon-bg:rgba(0,255,157,0.1);--action-glow:rgba(0,255,157,0.25)">
+      <div class="action-card-icon">🔑</div>
+      <div class="action-card-tag">Rule-Based · Entropy</div>
+      <div class="action-card-title">Password Security</div>
+      <div class="action-card-desc">Full entropy analysis, breach database check, crack time estimation, and character variety audit.</div>
+      <div class="action-card-footer">
+        Check Password <span class="action-card-arrow">→</span>
+      </div>
+    </a>
+
+    <a href="/url" class="action-card"
+       style="--action-color:#FFD32A;--action-icon-bg:rgba(255,211,42,0.1);--action-glow:rgba(255,211,42,0.25)">
+      <div class="action-card-icon">🔗</div>
+      <div class="action-card-tag">Rule-Based · Heuristic</div>
+      <div class="action-card-title">URL Analysis</div>
+      <div class="action-card-desc">Analyze URLs for phishing indicators — suspicious TLDs, shorteners, raw IPs, and missing HTTPS.</div>
+      <div class="action-card-footer">
+        Analyze URL <span class="action-card-arrow">→</span>
+      </div>
+    </a>
+
+  </div>
+
+  <!-- ═══════════ LOWER: HISTORY + SYSTEM STATUS ═══════════ -->
+  <div class="dashboard-lower">
+
+    <!-- Scan History Table -->
+    <div class="scan-history-card">
+      <div class="section-header" style="margin-bottom:16px;">
+        <div class="section-title">Recent Activity</div>
+        <div class="history-count-tag">Last 10 Scans</div>
+      </div>
+
+      {% if recent_scans %}
+      <div class="table-responsive">
+        <table class="activity-table">
+          <thead>
+            <tr>
+              <th>Date & Time</th>
+              <th>Module</th>
+              <th>Result</th>
+              <th>Risk Score</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for scan in recent_scans %}
+            <tr>
+              <td class="date-col">{{ scan.timestamp.strftime('%Y-%m-%d %H:%M') }}</td>
+              <td>
+                <span class="module-pill module-{{ scan.module | lower | replace(' ', '-') }}">
+                  {% if 'Image' in scan.module %}🖼️
+                  {% elif 'Text' in scan.module %}📄
+                  {% elif 'Password' in scan.module %}🔑
+                  {% else %}🔗{% endif %}
+                  {{ scan.module }}
+                </span>
+              </td>
+              <td>
+                {% set res = scan.result | lower %}
+                {% if res in ['deepfake', 'dangerous', 'weak', 'high risk'] %}
+                  <span class="table-risk-badge badge-high">{{ scan.result }}</span>
+                {% elif res in ['fair', 'caution', 'medium risk'] %}
+                  <span class="table-risk-badge badge-medium">{{ scan.result }}</span>
+                {% else %}
+                  <span class="table-risk-badge badge-low">{{ scan.result }}</span>
+                {% endif %}
+              </td>
+              <td>
+                <div class="score-progress-wrap">
+                  <span class="score-val">{{ scan.risk_score | int }}</span>
+                  <div class="score-mini-bar">
+                    {% if scan.module in ['URL Checker', 'Password Checker'] %}
+                      {# High score = Safe/Strong (Green), Low score = Dangerous/Weak (Red) #}
+                      <div class="score-fill" style="width: {{ scan.risk_score }}%; background: {% if scan.risk_score >= 80 %}#00FF9D{% elif scan.risk_score >= 40 %}#FFD32A{% else %}#FF4757{% endif %};"></div>
+                    {% else %}
+                      {# High score = Deepfake/High Threat (Red), Low score = Authentic/Safe (Green) #}
+                      <div class="score-fill" style="width: {{ scan.risk_score }}%; background: {% if scan.risk_score >= 70 %}#FF4757{% elif scan.risk_score >= 35 %}#FFD32A{% else %}#00FF9D{% endif %};"></div>
+                    {% endif %}
+                  </div>
+                </div>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <div class="history-empty">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="margin:0 auto 12px;display:block;opacity:.4">
+          <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
+        </svg>
+        No scans recorded in your account history yet. Run your first security analysis above!
+      </div>
+      {% endif %}
+    </div>
+
+    <!-- System Status -->
+    <div class="system-status-card">
+      <div class="section-title">System Status</div>
+
+      <div style="margin-top:16px;">
+        <div class="system-info-row">
+          <span class="system-info-label">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2V9M9 21H5a2 2 0 0 1-2-2V9m0 0h18"/>
+            </svg>
+            Database Connection
+          </span>
+          <span class="online-pill">SQLite Connected</span>
+        </div>
+
+        <div class="system-info-row">
+          <span class="system-info-label">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <ellipse cx="12" cy="5" rx="9" ry="3"/>
+              <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/>
+              <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+            </svg>
+            AI Model (ResNet18)
+          </span>
+          <span class="system-info-value text-success">Loaded</span>
+        </div>
+
+        <div class="system-info-row">
+          <span class="system-info-label">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+            </svg>
+            OCR Engine
+          </span>
+          <span class="system-info-value text-success">EasyOCR Ready</span>
+        </div>
+
+        <div class="system-info-row">
+          <span class="system-info-label">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+            Session Authentication
+          </span>
+          <span class="system-info-value text-success">Flask-Login Active</span>
+        </div>
+
+        <div class="system-info-row">
+          <span class="system-info-label">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="3" y="11" width="18" height="11" rx="2"/>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+            CSRF Protection
+          </span>
+          <span class="system-info-value text-success">Enforced</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+{% endblock %}

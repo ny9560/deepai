@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DeepShield — {% block title %}AI Security Platform{% endblock %}</title>
+  <meta name="description" content="DeepShield — Enterprise-grade AI cybersecurity platform. Deepfake detection, OCR privacy scanning, password analysis and URL safety.">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="app-body">
+
+  <!-- Background Effects -->
+  <canvas id="ds-particle-canvas"></canvas>
+  <div class="bg-orb bg-orb-1"></div>
+  <div class="bg-orb bg-orb-2"></div>
+  <div class="bg-orb bg-orb-3"></div>
+
+  <!-- Sidebar Overlay (mobile) -->
+  <div class="sidebar-overlay" id="ds-sidebar-overlay"></div>
+
+  <!-- ═══════════════ SIDEBAR ═══════════════ -->
+  <aside class="sidebar" id="ds-sidebar">
+
+    <!-- Sidebar Header -->
+    <div class="sidebar-header">
+      <a href="/dashboard" class="sidebar-logo">
+        <svg class="logo-shield-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="shieldG" x1="4" y1="2" x2="20" y2="23" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#00D4FF"/>
+              <stop offset="1" stop-color="#7C3AED"/>
+            </linearGradient>
+          </defs>
+          <path d="M12 2L4 5V11C4 16.5 7.5 21.5 12 23C16.5 21.5 20 16.5 20 11V5L12 2Z" fill="url(#shieldG)"/>
+        </svg>
+        <div class="logo-text">
+          <span class="logo-name">DEEPSHIELD</span>
+          <span class="logo-tagline">AI Security Platform</span>
+        </div>
+      </a>
+
+      <!-- Collapse Toggle -->
+      <button class="sidebar-toggle-btn" id="ds-sidebar-toggle" aria-label="Toggle sidebar" title="Toggle Sidebar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M15 18l-6-6 6-6"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="sidebar-nav">
+      <span class="sidebar-section-label">Navigation</span>
+
+      <a href="/dashboard" class="nav-item" data-page="/dashboard">
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+            <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+          </svg>
+        </span>
+        <span class="nav-label">Dashboard</span>
+      </a>
+
+      <span class="sidebar-section-label">Security Tools</span>
+
+      <a href="/image" class="nav-item" data-page="/image">
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="3" y="3" width="18" height="18" rx="2"/>
+            <circle cx="8.5" cy="8.5" r="1.5"/>
+            <path d="M21 15l-5-5L5 21"/>
+          </svg>
+        </span>
+        <span class="nav-label">Image Analysis</span>
+      </a>
+
+      <a href="/text" class="nav-item" data-page="/text">
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <path d="M14 2v6h6"/>
+            <line x1="8" y1="13" x2="16" y2="13"/>
+            <line x1="8" y1="17" x2="12" y2="17"/>
+          </svg>
+        </span>
+        <span class="nav-label">Text Scanner</span>
+      </a>
+
+      <a href="/password" class="nav-item" data-page="/password">
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="3" y="11" width="18" height="11" rx="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            <circle cx="12" cy="16" r="1" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="nav-label">Password Checker</span>
+      </a>
+
+      <a href="/url" class="nav-item" data-page="/url">
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+          </svg>
+        </span>
+        <span class="nav-label">URL Checker</span>
+      </a>
+
+      <span class="sidebar-section-label">Account</span>
+
+      <a href="/profile" class="nav-item" data-page="/profile">
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+        </span>
+        <span class="nav-label">Profile Settings</span>
+      </a>
+    </nav>
+
+    <!-- Sidebar Footer -->
+    <div class="sidebar-footer">
+      {% if current_user.is_authenticated %}
+      <a href="/logout" class="nav-item nav-item-logout">
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+            <polyline points="16 17 21 12 16 7"/>
+            <line x1="21" y1="12" x2="9" y2="12"/>
+          </svg>
+        </span>
+        <span class="nav-label">Logout</span>
+      </a>
+      {% else %}
+      <a href="/login" class="nav-item">
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+            <polyline points="10 17 15 12 10 7"/>
+            <line x1="15" y1="12" x2="3" y2="12"/>
+          </svg>
+        </span>
+        <span class="nav-label">Sign In</span>
+      </a>
+      {% endif %}
+    </div>
+  </aside>
+  <!-- ═══════════════ END SIDEBAR ═══════════════ -->
+
+  <!-- ═══════════════ MAIN WRAPPER ═══════════════ -->
+  <div class="main-wrapper" id="ds-main-wrapper">
+
+    <!-- Topbar -->
+    <header class="topbar">
+      <button class="topbar-menu-btn" id="ds-menu-btn" aria-label="Open menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+
+      <div class="topbar-breadcrumb">
+        <div class="topbar-page-title">{% block page_title %}DeepShield{% endblock %}</div>
+        <div class="topbar-page-subtitle">{% block page_subtitle %}AI Security Platform{% endblock %}</div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="status-badge">
+          <span class="status-dot"></span>
+          System Online
+        </div>
+
+        {% if current_user.is_authenticated %}
+        <!-- Profile Dropdown -->
+        <div class="profile-dropdown-container" id="profileDropdownContainer">
+          <button class="profile-avatar-btn" id="profileDropdownBtn" aria-label="User Profile">
+            <span class="avatar-initials">{{ current_user.full_name[:2].upper() }}</span>
+            <span class="avatar-name">{{ current_user.full_name.split()[0] }}</span>
+            <svg class="dropdown-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M6 9l6 6 6-6"/>
+            </svg>
+          </button>
+          
+          <div class="profile-dropdown-menu" id="profileDropdownMenu">
+            <div class="dropdown-user-info">
+              <div class="info-name">{{ current_user.full_name }}</div>
+              <div class="info-email">{{ current_user.email }}</div>
+            </div>
+            <div class="dropdown-divider"></div>
+            <a href="/dashboard" class="dropdown-menu-item">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+              Dashboard
+            </a>
+            <a href="/profile" class="dropdown-menu-item">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              Account Profile
+            </a>
+            <div class="dropdown-divider"></div>
+            <a href="/logout" class="dropdown-menu-item dropdown-logout">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+              Log Out
+            </a>
+          </div>
+        </div>
+        {% endif %}
+      </div>
+    </header>
+
+    <!-- Flash Messages -->
+    <div class="flash-messages-container">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, message in messages %}
+            <div class="flash-alert flash-{{ category }}">
+              <span class="flash-icon">
+                {% if category == 'success' %}✓{% elif category == 'danger' or category == 'error' %}⚠️{% else %}ℹ️{% endif %}
+              </span>
+              <span class="flash-text">{{ message }}</span>
+              <button class="flash-close" onclick="this.parentElement.remove()">×</button>
+            </div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+    </div>
+
+    <!-- Page Content -->
+    <main class="main-content">
+      {% block content %}{% endblock %}
+    </main>
+
+  </div>
+  <!-- ═══════════════ END MAIN WRAPPER ═══════════════ -->
+
+  <script src="{{ url_for('static', filename='ds-core.js') }}"></script>
+  <script>
+    // Profile Dropdown Toggle Logic
+    const pBtn = document.getElementById('profileDropdownBtn');
+    const pMenu = document.getElementById('profileDropdownMenu');
+    if (pBtn && pMenu) {
+      pBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        pMenu.classList.toggle('show');
+      });
+      document.addEventListener('click', (e) => {
+        if (!pMenu.contains(e.target) && !pBtn.contains(e.target)) {
+          pMenu.classList.remove('show');
+        }
+      });
+    }
+  </script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

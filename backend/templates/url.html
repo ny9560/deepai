@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}URL Safety Checker{% endblock %}
+{% block page_title %}URL Safety Analyzer{% endblock %}
+{% block page_subtitle %}Heuristic phishing & threat detection{% endblock %}
+
+{% block content %}
+<div class="module-header">
+  <div class="module-title">
+    <div class="module-title-icon" style="background:rgba(255,211,42,0.1)">🔗</div>
+    URL Safety Analyzer
+  </div>
+  <div class="module-subtitle">Spot phishing indicators, suspicious domains, URL shorteners and missing HTTPS before you click.</div>
+  <span class="module-tag module-tag-rule">⚙ Rule-Based · Heuristic Analysis</span>
+</div>
+
+<div class="ds-card" style="max-width:760px;">
+
+  <label style="font-size:11px;font-weight:700;color:var(--text-secondary);text-transform:uppercase;letter-spacing:1px;display:block;margin-bottom:10px;">
+    Enter URL to Analyze
+  </label>
+
+  <div class="ds-input-group">
+    <!-- URL Input — id="urlInput" preserved for url.js -->
+    <div class="ds-input-wrapper">
+      <span class="ds-input-prefix">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="2" y1="12" x2="22" y2="12"/>
+          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+        </svg>
+      </span>
+      <input
+        type="text"
+        id="urlInput"
+        class="ds-input"
+        placeholder="https://example.com/path?param=value"
+        autocomplete="off"
+        spellcheck="false"
+      >
+    </div>
+
+    <!-- Check Button — id="checkBtn" preserved for url.js -->
+    <button id="checkBtn" class="ds-btn ds-btn-primary">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+        <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+      </svg>
+      Analyze URL
+    </button>
+  </div>
+
+  <p style="font-size:11px;color:var(--text-muted);margin-top:12px;">
+    Tip: Works with full URLs (https://…), partial URLs (domain.com/path), or raw domains. Press <kbd style="background:rgba(255,255,255,0.08);padding:1px 6px;border-radius:4px;font-size:10px;">Enter</kbd> to analyze.
+  </p>
+</div>
+
+<!-- Results — id="urlResults" preserved for url.js -->
+<div id="urlResults" style="display:none; margin-top:8px; max-width:760px;"></div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='url.js') }}"></script>
+{% endblock %}

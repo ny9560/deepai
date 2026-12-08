@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DeepShield — AI Cybersecurity Platform</title>
+  <meta name="description" content="DeepShield — Enterprise AI security. Deepfake detection, OCR privacy scanning, password strength analysis and URL safety checker.">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="landing-body">
+
+  <canvas id="ds-particle-canvas"></canvas>
+  <div class="bg-orb bg-orb-1"></div>
+  <div class="bg-orb bg-orb-2"></div>
+  <div class="bg-orb bg-orb-3"></div>
+
+  <!-- ═══ NAV ═══ -->
+  <nav class="landing-nav">
+    <a href="/" class="landing-logo">
+      <svg class="landing-logo-shield" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="shieldGrad" x1="4" y1="2" x2="20" y2="23" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#00D4FF"/><stop offset="1" stop-color="#7C3AED"/>
+          </linearGradient>
+        </defs>
+        <path d="M12 2L4 5V11C4 16.5 7.5 21.5 12 23C16.5 21.5 20 16.5 20 11V5L12 2Z" fill="url(#shieldGrad)"/>
+      </svg>
+      <div>
+        <div class="landing-brand-name">DEEPSHIELD</div>
+        <div class="landing-brand-tag">AI Security Platform</div>
+      </div>
+    </a>
+
+    <div class="landing-nav-links">
+      <a href="#features" class="landing-nav-link">Features</a>
+      <a href="#about" class="landing-nav-link">About</a>
+      <a href="/dashboard" class="landing-nav-link">Dashboard</a>
+    </div>
+
+    <div class="landing-nav-actions">
+      <a href="/login" class="btn-nav-login">Log In</a>
+      <a href="/register" class="btn-nav-register">Get Started →</a>
+    </div>
+  </nav>
+
+  <!-- ═══ HERO ═══ -->
+  <section class="hero-section">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        NVIDIA AI GPU Summer Internship — Capstone Project
+      </div>
+
+      <h1 class="hero-title">
+        <span class="hero-title-line1">Defend Against</span>
+        <span class="hero-title-line2">AI-Powered Threats</span>
+      </h1>
+
+      <p class="hero-subtitle">
+        Enterprise-grade deepfake detection, OCR privacy scanning, password intelligence
+        and URL safety analysis — all running locally on your machine.
+      </p>
+
+      <div class="hero-cta">
+        <a href="/dashboard" class="btn-hero-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 3l14 9-14 9V3z" fill="currentColor"/></svg>
+          Launch Dashboard
+        </a>
+        <a href="#features" class="btn-hero-secondary">
+          Explore Modules →
+        </a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-value">78.6%</div>
+          <div class="hero-stat-label">Model Accuracy</div>
+        </div>
+        <div class="hero-stat-divider"></div>
+        <div class="hero-stat">
+          <div class="hero-stat-value">4</div>
+          <div class="hero-stat-label">Security Modules</div>
+        </div>
+        <div class="hero-stat-divider"></div>
+        <div class="hero-stat">
+          <div class="hero-stat-value">100%</div>
+          <div class="hero-stat-label">Local & Private</div>
+        </div>
+        <div class="hero-stat-divider"></div>
+        <div class="hero-stat">
+          <div class="hero-stat-value">0</div>
+          <div class="hero-stat-label">Cloud Uploads</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ FEATURES ═══ -->
+  <section class="features-section" id="features">
+    <div class="features-header">
+      <div class="features-label">Security Modules</div>
+      <h2 class="features-title">Four Tools. One Platform.</h2>
+      <p class="features-subtitle">Each module is purpose-built for a specific threat vector.</p>
+    </div>
+
+    <div class="features-grid">
+
+      <a href="/image" class="feature-card" style="--feature-color:#00D4FF; --feature-icon-glow:rgba(0,212,255,0.4)">
+        <div class="feature-tag">AI-Powered · ResNet18</div>
+        <span class="feature-icon">🖼️</span>
+        <h3 class="feature-title">Deepfake Image Detection</h3>
+        <p class="feature-desc">Upload any image and our fine-tuned ResNet18 model analyzes it for AI-generated artifacts. Paired with OCR-based privacy scanning to flag exposed emails, phone numbers, API keys, and more.</p>
+        <div class="feature-arrow">
+          Analyze an Image
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+      </a>
+
+      <a href="/text" class="feature-card" style="--feature-color:#7C3AED; --feature-icon-glow:rgba(124,58,237,0.4)">
+        <div class="feature-tag">Rule-Based · Regex Engine</div>
+        <span class="feature-icon">📄</span>
+        <h3 class="feature-title">OCR Privacy Scanner</h3>
+        <p class="feature-desc">Paste any text — emails, chat logs, documents — and instantly detect leaked credentials, phone numbers, API keys, and URL patterns. Get a redacted copy with sensitive data masked.</p>
+        <div class="feature-arrow">
+          Scan Text
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+      </a>
+
+      <a href="/password" class="feature-card" style="--feature-color:#00FF9D; --feature-icon-glow:rgba(0,255,157,0.4)">
+        <div class="feature-tag">Rule-Based · Entropy Analysis</div>
+        <span class="feature-icon">🔑</span>
+        <h3 class="feature-title">Password Strength Checker</h3>
+        <p class="feature-desc">Get a full entropy report, estimated crack time, breach database check, and actionable recommendations. Detects passphrases, common patterns, sequences, and character variety.</p>
+        <div class="feature-arrow">
+          Check a Password
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+      </a>
+
+      <a href="/url" class="feature-card" style="--feature-color:#FFD32A; --feature-icon-glow:rgba(255,211,42,0.4)">
+        <div class="feature-tag">Rule-Based · Heuristic Analysis</div>
+        <span class="feature-icon">🔗</span>
+        <h3 class="feature-title">URL Safety Analyzer</h3>
+        <p class="feature-desc">Detect phishing before you click. Analyzes domain structure, suspicious TLDs, URL shorteners, raw IP usage, missing HTTPS, and embedded keywords associated with social engineering.</p>
+        <div class="feature-arrow">
+          Check a URL
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer class="landing-footer" id="about">
+    <p>Built with <strong style="color:var(--color-primary)">PyTorch · EasyOCR · Flask</strong> — runs entirely on your machine. Zero cloud uploads. Zero telemetry.</p>
+    <p style="margin-top:6px;font-size:11px;opacity:.5">© 2026 DeepShield · NVIDIA AI GPU Summer Internship Capstone</p>
+  </footer>
+
+  <script src="{{ url_for('static', filename='ds-core.js') }}"></script>
+</body>
+</html>

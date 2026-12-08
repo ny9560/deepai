@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}Image Analysis{% endblock %}
+{% block page_title %}Image Analysis{% endblock %}
+{% block page_subtitle %}Deepfake detection + OCR privacy scan{% endblock %}
+
+{% block content %}
+<div class="module-header">
+  <div class="module-title">
+    <div class="module-title-icon" style="background:rgba(0,212,255,0.1)">🖼️</div>
+    Deepfake &amp; Privacy Scanner
+  </div>
+  <div class="module-subtitle">Upload an image to run AI deepfake detection and OCR-based privacy risk analysis.</div>
+  <span class="module-tag module-tag-ai">⚡ AI-Powered · ResNet18</span>
+</div>
+
+<!-- Upload Box — id="uploadBox" preserved for script.js -->
+<div class="upload-zone" id="uploadBox">
+  <input type="file" id="fileInput" accept="image/*" hidden>
+  <!-- Scan line animation (shown while analyzing) -->
+  <div class="upload-scan-line"></div>
+
+  <div class="upload-content" id="uploadPrompt">
+    <div class="upload-icon">🔍</div>
+    <div class="upload-title">Drop an image here, or click to browse</div>
+    <div class="upload-hint">JPG · JPEG · PNG · WebP — Analyzed 100% locally</div>
+  </div>
+
+  <!-- Preview — id="previewImage" preserved for script.js -->
+  <img id="previewImage" alt="Image preview" style="display:none; width:100%; max-height:360px; object-fit:contain; border-radius:12px;">
+</div>
+
+<!-- Analyze Button — id="analyzeBtn" preserved for script.js -->
+<button id="analyzeBtn" class="ds-btn ds-btn-primary" style="display:none; margin-top:16px;">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+  Analyze Image
+</button>
+
+<!-- Loading — id="loadingMsg" preserved for script.js -->
+<div id="loadingMsg" style="display:none; margin-top:20px;" class="ds-loading">
+  <div class="ds-spinner"></div>
+  Running AI analysis &amp; OCR scan… this may take a few seconds.
+</div>
+
+<!-- Results — id="results" preserved for script.js -->
+<div id="results" style="display:none; margin-top:8px;"></div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+{% endblock %}

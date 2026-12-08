@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Text Privacy Scanner{% endblock %}
+{% block page_title %}Text Privacy Scanner{% endblock %}
+{% block page_subtitle %}Detect exposed sensitive data in any text{% endblock %}
+
+{% block content %}
+<div class="module-header">
+  <div class="module-title">
+    <div class="module-title-icon" style="background:rgba(124,58,237,0.1)">📄</div>
+    OCR-Based Privacy Scanner
+  </div>
+  <div class="module-subtitle">Paste any text — emails, chat logs, documents — to detect leaked credentials and sensitive information.</div>
+  <span class="module-tag module-tag-rule">⚙ Rule-Based · Regex Engine</span>
+</div>
+
+<div class="ds-card" style="max-width:900px;">
+  <!-- Textarea — id="textInput" preserved for text.js -->
+  <textarea
+    id="textInput"
+    class="ds-textarea"
+    placeholder="Paste an email thread, chat log, document draft, or any text you want to scan for sensitive data…"
+    spellcheck="false"
+  ></textarea>
+
+  <div style="display:flex; align-items:center; justify-content:space-between; margin-top:12px;">
+    <!-- Scan Button — id="scanTextBtn" preserved for text.js -->
+    <button id="scanTextBtn" class="ds-btn ds-btn-primary">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+        <path d="M14 2v6h6"/>
+        <line x1="16" y1="13" x2="8" y2="13"/>
+        <line x1="16" y1="17" x2="8" y2="17"/>
+      </svg>
+      Scan for Sensitive Data
+    </button>
+    <span style="font-size:11px;color:var(--text-muted);">All analysis runs locally — no data leaves your machine</span>
+  </div>
+</div>
+
+<!-- Results — id="textResults" preserved for text.js -->
+<div id="textResults" style="display:none; margin-top:8px; max-width:900px;"></div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='text.js') }}"></script>
+{% endblock %}

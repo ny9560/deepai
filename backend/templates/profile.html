@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+
+{% block title %}Account Profile{% endblock %}
+{% block page_title %}User Profile{% endblock %}
+{% block page_subtitle %}Manage your DeepShield account and security parameters{% endblock %}
+
+{% block content %}
+<div class="profile-container">
+
+  <!-- Profile Card Header -->
+  <div class="profile-hero-card">
+    <div class="profile-avatar-large">
+      <span>{{ user.full_name[:2].upper() }}</span>
+    </div>
+    <div class="profile-hero-info">
+      <h1 class="profile-hero-name">{{ user.full_name }}</h1>
+      <p class="profile-hero-email">{{ user.email }}</p>
+      <div class="profile-hero-badges">
+        <span class="profile-badge badge-active">Active Account</span>
+        <span class="profile-badge badge-role">Enterprise Cybersecurity</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="profile-grid">
+    <!-- Edit Profile Form -->
+    <div class="profile-section-card">
+      <div class="section-title" style="margin-bottom:20px;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+        Edit Account Profile
+      </div>
+
+      <form action="/profile" method="POST">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <div class="form-group">
+          <label class="form-label" for="profName">Full Name</label>
+          <div class="form-input-wrapper">
+            <span class="form-input-icon">👤</span>
+            <input class="form-input" type="text" id="profName" name="full_name" value="{{ user.full_name }}" required>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-top:14px;">
+          <label class="form-label" for="profEmail">Email Address</label>
+          <div class="form-input-wrapper">
+            <span class="form-input-icon">📧</span>
+            <input class="form-input" type="email" id="profEmail" name="email" value="{{ user.email }}" required>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-top:14px;">
+          <label class="form-label" for="profNewPw">New Password <span style="font-weight:normal;color:var(--text-muted);">(Leave blank to keep current)</span></label>
+          <div class="form-input-wrapper">
+            <span class="form-input-icon">🔒</span>
+            <input class="form-input" type="password" id="profNewPw" name="new_password" placeholder="Min 8 characters">
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-top:14px;">
+          <label class="form-label" for="profConfirmPw">Confirm New Password</label>
+          <div class="form-input-wrapper">
+            <span class="form-input-icon">🛡️</span>
+            <input class="form-input" type="password" id="profConfirmPw" name="confirm_password" placeholder="Re-enter new password">
+          </div>
+        </div>
+
+        <button type="submit" class="auth-btn" style="margin-top:20px;">Save Profile Changes →</button>
+      </form>
+    </div>
+
+    <!-- Usage Statistics & Info -->
+    <div class="profile-section-card">
+      <div class="section-title" style="margin-bottom:20px;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        Account Overview & Security
+      </div>
+
+      <div class="profile-stat-box">
+        <div class="p-stat-icon">📊</div>
+        <div>
+          <div class="p-stat-value">{{ total_scans }}</div>
+          <div class="p-stat-label">Total Security Scans Conducted</div>
+        </div>
+      </div>
+
+      <div style="margin-top:20px;">
+        <div class="profile-detail-row">
+          <span class="detail-label">Member Since</span>
+          <span class="detail-value">{{ user.created_at.strftime('%B %d, %Y') }}</span>
+        </div>
+
+        <div class="profile-detail-row">
+          <span class="detail-label">Password Protection</span>
+          <span class="detail-value">Werkzeug PBKDF2 SHA-256</span>
+        </div>
+
+        <div class="profile-detail-row">
+          <span class="detail-label">Session Control</span>
+          <span class="detail-value">Dynamic Non-Persistent Session</span>
+        </div>
+      </div>
+
+      <div class="profile-actions-wrap" style="margin-top:24px;">
+        <a href="/dashboard" class="btn-secondary-outline" style="text-align:center;text-decoration:none;display:block;">Return to Dashboard →</a>
+        <a href="/logout" class="auth-btn" style="margin-top:12px;display:block;text-align:center;text-decoration:none;background:rgba(255,71,87,0.2);border:1px solid #FF4757;color:#FF4757;">Log Out of Session</a>
+      </div>
+    </div>
+  </div>
+
+</div>
+{% endblock %}
